@@ -1,4 +1,4 @@
-import { Injectable } from "@nestjs/common";
+import { Injectable, NotFoundException } from "@nestjs/common";
 
 
 @Injectable()
@@ -19,7 +19,13 @@ export class StudentsService {
         return this.students
     }
     findOne(id: number) {
-        return this.students.find(student => student.id === id)
+
+        const student = this.students.find(student => student.id === id)
+        if (!student) {
+            throw new
+                NotFoundException('student not found')
+        }
+        return student
     }
 
 }
