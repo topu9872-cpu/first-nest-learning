@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
-import { UpdateStudentDto } from "./create-student.dto.js";
+import { ApiResponse, Student, UpdateStudentDto } from "./create-student.dto.js";
 
 
 @Injectable()
@@ -16,35 +16,47 @@ export class StudentsService {
             age: 23,
         }
     ]
-    findAll() {
-        return this.students
+    findAll(): ApiResponse<Student[]> {
+        return { success: true, "message": "Student retrieved successfully", data: this.students }
     }
 
 
-    findOne(id: number) {
+    findOne(id: number): ApiResponse<Student> {
 
         const student = this.students.find(student => student.id === id)
         if (!student) {
             throw new
                 NotFoundException('student not found')
         }
-        return student
+        return { success: true, "message": "Student retrieved successfully", data: student }
     }
 
-    update(id: number, updateStudentDuo: UpdateStudentDto) {
+    update(id: number, updateStudentDuo: UpdateStudentDto): ApiResponse<Student> {
         const student = this.students.find(student => student.id === id)
         if (!student) {
 
             throw new NotFoundException('Student not found')
         }
-     
+
         Object.assign(student, updateStudentDuo)
         return {
+            success: true,
             message: 'student updated successfully',
             data: student
         }
     }
 
 
+    remove(id: number) {
+        const studentIndex = this.students.findIndex(student => student.id === id)
+        if (studentIndex === -1) {
+            throw new NotFoundException('student not found')
+        }
+        this.students.splice(studentIndex, 1)
+        return {
+            success: true,
+            message: 'Student deleted successfully'
+        }
+    }
 
 }

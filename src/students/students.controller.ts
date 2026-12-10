@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, ParseIntPipe, Patch, Post } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post } from "@nestjs/common";
 import { StudentsService } from "./students.service.js";
 import { CreateStudentDto, UpdateStudentDto } from "./create-student.dto.js";
 
@@ -34,6 +34,11 @@ export class StudentsController {
             data: body,
             message: 'Student created successfully!'
         }
+    }
+
+    @Delete(':id')
+    remove(@Param('id',ParseIntPipe) id:number){
+        return this.studentsService.remove(id)
     }
 
 }
