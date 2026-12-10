@@ -30,14 +30,11 @@ export class StudentsController {
 
     @Post()
     create(@Body() body: CreateStudentDto) {
-        return {
-            data: body,
-            message: 'Student created successfully!'
-        }
+        return this.studentsService.create(body)
     }
 
     @Delete(':id')
-    remove(@Param('id',ParseIntPipe) id:number){
+    remove(@Param('id', ParseIntPipe) id: number) {
         return this.studentsService.remove(id)
     }
 
