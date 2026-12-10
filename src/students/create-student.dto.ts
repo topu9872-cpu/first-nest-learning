@@ -1,4 +1,4 @@
-import { IsInt, IsNotEmpty, IsString, Min } from "class-validator";
+import { IsInt, IsNotEmpty, IsOptional, IsString, Min } from "class-validator";
 
 export class CreateStudentDto {
   @IsString({message:'name must be a string'})
@@ -9,3 +9,18 @@ export class CreateStudentDto {
   age: number;
 }
 
+
+export class UpdateStudentDto{
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+ declare name?:string
+
+  
+  @IsOptional()
+  @IsInt()
+  @IsNotEmpty()
+ declare age?:number
+
+
+}
