@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
+import { ConflictException, Injectable, NotFoundException } from "@nestjs/common";
 import { ApiResponse, CreateStudentDto, Student, UpdateStudentDto } from "./create-student.dto.js";
 
 
@@ -37,6 +37,17 @@ export class StudentsService {
             name: dto.name,
             age: dto.age
         }
+
+
+        const exists = this.students.some(
+            student => student.name === dto.name
+        )
+
+        if (exists) {
+            throw new ConflictException('student already exists')
+        }
+
+
         this.students.push(student)
         return {
             success: true,

@@ -8,11 +8,11 @@ async function bootstrap() {
   });
   app.useGlobalPipes(
     new ValidationPipe({
-      whitelist:true,
-      transform:true
+      whitelist: true,
+      transform: true
     })
   )
-
+  app.setGlobalPrefix('api/v1')
   app.useGlobalFilters(new HttpExceptionFilter())
 
   await app.listen(process.env.PORT ?? 3000);
